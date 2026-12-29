@@ -1,0 +1,50 @@
+skill-engineer — Attribution and Third-Party Notices
+====================================================
+
+Copyright 2026 JohnXJohn
+
+Licensed under the Apache License, Version 2.0 (see LICENSE.txt).
+
+Modifications and original engineering by JohnXJohn (v2.0.0):
+- Open-standard multi-platform adapter (`generic`, `claude`, `cursor`, `codex`,
+  `antigravity`, `workbuddy`) with explicit `--install-root`, `--state-dir`, and
+  `--mcp-config` overrides.
+- Three-tier fast-track workflow (`Lite` / `Standard` / `Full`) in `SKILL.md`.
+- Standard-library YAML frontmatter extension supporting folded/literal multiline
+  scalars and one-level `metadata:` mappings.
+- Python 3.9+ UTF-8/LF hardening across all scripts, AST `.replace()` alias and
+  signature disambiguation, `--discriminating-gap` fix, deterministic benchmark
+  config pairing with explicit `tokens_source`, and XSS/script-tag hardening in
+  `render_eval_viewer.py` and `assets/eval-viewer/viewer.html`.
+- English core rewrite, unit test suite, GitHub Actions CI, bilingual repository
+  documentation, and the `env-example-sync` end-to-end showcase example.
+- v2.1.0 additions: `scripts/render_trigger_review.py` (offline trigger-review
+  HTML renderer with HTML/script-tag escaping), unified `skill_ops.py doctor`
+  health check, `.claude-plugin/` manifests, and tag-driven GitHub Release
+  packaging workflow (`.github/workflows/release.yml`).
+
+Third-Party Apache-2.0 Component
+--------------------------------
+1. Anthropic `skill-creator` (Apache License, Version 2.0)
+   Source: https://github.com/anthropics/claude-plugins-official
+   Adapted components:
+   - Behavioral evaluation methodology, JSON data contracts, and subagent prompt
+     templates (`references/behavior-evaluation.md`,
+     `references/behavior-eval-schemas.md`, `references/grader.md`,
+     `references/comparator.md`, `references/analyzer.md`).
+   - `scripts/aggregate_benchmark.py` (extended with Python 3.9+ UTF-8 I/O,
+     `timing.json` token precedence, explicit `0` token preservation,
+     `--primary`/`--baseline` pairing, `runs_by_configuration`, and CLI model
+     metadata).
+   - `assets/eval-viewer/viewer.html` and `assets/eval-review.html` (adapted to
+     100% offline self-contained static rendering with no local HTTP server, port
+     probing, subprocess execution, or external CDN assets; hardened escaping
+     and English UI cleanup).
+   Full license text is included in `LICENSE.txt`.
+
+Conceptual Acknowledgments
+--------------------------
+General AgentSkills authoring, trigger-testing, safety-review, and dependency
+checklist concepts were originally drafted from practical community workflows
+and independently rewritten in original form for v2.0.0. See the repository
+README "Acknowledgments" section for informal project references.

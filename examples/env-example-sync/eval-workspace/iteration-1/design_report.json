@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "iteration_dir": "eval-workspace/iteration-1",
+  "thresholds": {
+    "min_density": 6,
+    "min_discriminating_ratio": 0.34,
+    "min_runs": 3,
+    "discriminating_gap": 0.5
+  },
+  "totals": {
+    "cases": 2,
+    "assertions": 12,
+    "discriminating_assertions": 11,
+    "discriminating_ratio": 0.9167
+  },
+  "cases": [
+    {
+      "eval_id": "eval-0-detect-drift",
+      "eval_name": "detect-drift",
+      "evaluation_mode": "objective",
+      "assertion_count": 6,
+      "kinds": {
+        "artifact": 2,
+        "content": 3,
+        "capability": 1
+      },
+      "unclassified_assertions": 0,
+      "discriminating_assertions": 5,
+      "runs_per_config": {
+        "with_skill": 3,
+        "without_skill": 3
+      },
+      "timing_missing": [],
+      "ungraded_assertions": []
+    },
+    {
+      "eval_id": "eval-1-in-sync",
+      "eval_name": "in-sync-clean",
+      "evaluation_mode": "objective",
+      "assertion_count": 6,
+      "kinds": {
+        "artifact": 2,
+        "content": 3,
+        "capability": 1
+      },
+      "unclassified_assertions": 0,
+      "discriminating_assertions": 6,
+      "runs_per_config": {
+        "with_skill": 3,
+        "without_skill": 3
+      },
+      "timing_missing": [],
+      "ungraded_assertions": []
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  }
+}

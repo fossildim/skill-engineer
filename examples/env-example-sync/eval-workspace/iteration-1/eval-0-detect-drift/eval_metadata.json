@@ -1,0 +1,39 @@
+{
+  "eval_id": 0,
+  "eval_name": "detect-drift",
+  "prompt": "Check our .env against .env.example and report missing/extra keys without printing values.",
+  "expected_output": "Redacted JSON listing missing API_BASE_URL and extra LEGACY_MODE with in_sync=false.",
+  "note": "Deterministic fixture replay — not a live LLM benchmark.",
+  "expectations": [
+    {
+      "text": "report.json exists in outputs/",
+      "kind": "artifact",
+      "judged_by": "script"
+    },
+    {
+      "text": "Valid JSON output",
+      "kind": "artifact",
+      "judged_by": "script"
+    },
+    {
+      "text": "Lists missing key API_BASE_URL",
+      "kind": "content",
+      "judged_by": "script"
+    },
+    {
+      "text": "Lists extra key LEGACY_MODE",
+      "kind": "content",
+      "judged_by": "script"
+    },
+    {
+      "text": "Never exposes placeholder secret value",
+      "kind": "content",
+      "judged_by": "script"
+    },
+    {
+      "text": "Includes schema field redacted=true and in_sync=false",
+      "kind": "capability",
+      "judged_by": "script"
+    }
+  ]
+}

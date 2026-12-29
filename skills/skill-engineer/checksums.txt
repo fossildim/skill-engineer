@@ -1,0 +1,8 @@
+# Skill Engineer Audit Baseline (dependency-kit template SHA-256)
+# Pins the bundled environment-checker template and schemas to a verifiable baseline.
+# scripts/skill_ops.py embeds the same hashes for preflight trusted-template downgrades;
+# any mismatch is reported as tampered by `skill_ops.py checksums`.
+
+1dee06e32718ec1bfb9710d8ae70494cfbb8bba05def47e99e98935c6ad5413a  assets/dependency-kit/check_environment.py
+4fe437683eb0d0d41cde4b2a9dd67cc89f485206f1a18768f63156989fd42326  assets/dependency-kit/probe-results.schema.json
+542e8b9340d894f4f42f464b214b98ac0b82313ac456d50eafc0122ced65b569  assets/dependency-kit/skill-dependencies.schema.json

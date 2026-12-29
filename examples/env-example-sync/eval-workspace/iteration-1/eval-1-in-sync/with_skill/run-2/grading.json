@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "text": "report.json exists in outputs/",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    },
+    {
+      "text": "Valid JSON output",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    },
+    {
+      "text": "Ignores comment lines cleanly",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    },
+    {
+      "text": "Reports zero missing keys",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    },
+    {
+      "text": "Reports zero extra keys",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    },
+    {
+      "text": "Includes schema field redacted=true and in_sync=true",
+      "passed": true,
+      "evidence": "Verified deterministic sync_env.py output (redacted=True, in_sync=True)"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 1
+    },
+    "total_tool_calls": 1,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 144
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "Deterministic fixture replay (not a live LLM run)."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}

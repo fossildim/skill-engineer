@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.9", "3.11", "3.12"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests (stdlib only)
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Run doctor on skill-engineer package
+        run: |
+          python -B skills/skill-engineer/scripts/skill_ops.py doctor skills/skill-engineer \
+            --risk-ack "Verified 7 file_delete lines in skill_ops.py staging/lock cleanup" --text
+
+      - name: Run doctor on env-example-sync demo & eval design check
+        run: |
+          python -B skills/skill-engineer/scripts/skill_ops.py doctor examples/env-example-sync/env-example-sync --text
+          python -B skills/skill-engineer/scripts/check_eval_design.py examples/env-example-sync/eval-workspace/iteration-1

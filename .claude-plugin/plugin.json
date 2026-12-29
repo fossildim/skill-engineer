@@ -1,0 +1,10 @@
+{
+  "name": "skill-engineer",
+  "version": "2.1.0",
+  "description": "End-to-end engineering for reusable AI agent Skills: authoring, validation, security preflight, dependency checks, offline A/B evaluation, and cross-platform packaging.",
+  "author": {
+    "name": "JohnXJohn"
+  },
+  "license": "Apache-2.0",
+  "skills": "./skills/skill-engineer"
+}

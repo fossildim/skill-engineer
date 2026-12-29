@@ -1,0 +1,12 @@
+{
+  "redacted": true,
+  "in_sync": false,
+  "env_key_count": 3,
+  "example_key_count": 3,
+  "missing_in_example": [
+    "API_BASE_URL"
+  ],
+  "extra_in_example": [
+    "LEGACY_MODE"
+  ]
+}

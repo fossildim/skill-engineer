@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "report.json exists in outputs/",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    },
+    {
+      "text": "Valid JSON output",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    },
+    {
+      "text": "Ignores comment lines cleanly",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    },
+    {
+      "text": "Reports zero missing keys",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    },
+    {
+      "text": "Reports zero extra keys",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    },
+    {
+      "text": "Includes schema field redacted=true and in_sync=true",
+      "passed": false,
+      "evidence": "Deterministic baseline replay response.txt"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 6,
+    "total": 6,
+    "pass_rate": 0.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 26
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "Deterministic fixture replay (not a live LLM run)."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}
