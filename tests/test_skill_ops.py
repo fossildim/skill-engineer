@@ -231,6 +231,74 @@ class TestSkillOps(unittest.TestCase):
             self.assertEqual(bad.returncode, 1, bad.stdout)
             self.assertEqual(json.loads(bad.stdout)["overall"], "fail")
 
+    def test_init_lite_standard_full_and_refuses_overwrite(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "generated"
+            for tier, slug in (("lite", "demo-lite"), ("standard", "demo-std"), ("full", "demo-full")):
+                r = run_ops("init", slug, "--tier", tier, "--out", str(out))
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                sk = out / slug
+                doc = run_ops("doctor", str(sk))
+                self.assertEqual(doc.returncode, 0, doc.stdout + doc.stderr)
+                payload = json.loads(doc.stdout)
+                self.assertEqual(payload["overall"], "pass", payload)
+                self.assertEqual(payload["validate"]["issues"], [])
+                self.assertEqual(payload["validate"]["warnings"], [])
+                if tier == "standard":
+                    self.assertTrue((sk / "scripts" / "run.py").is_file())
+                    self.assertTrue((sk / "references" / "checklist.md").is_file())
+                elif tier == "full":
+                    self.assertTrue((sk / "skill-dependencies.json").is_file())
+                    self.assertTrue((sk / "scripts" / "check_environment.py").is_file())
+                    self.assertTrue((sk / "references" / "setup-guide.md").is_file())
+            dup = run_ops("init", "demo-lite", "--tier", "lite", "--out", str(out))
+            self.assertEqual(dup.returncode, 2)
+
+    def test_description_budget_warning_and_paths_list(self) -> None:
+        # skill-engineer itself should pass validate with 0 warnings
+        self_val = json.loads(run_ops("validate", str(SKILL_DIR)).stdout)
+        self.assertTrue(self_val["ok"])
+        self.assertEqual(self_val["warnings"], [])
+
+        with tempfile.TemporaryDirectory() as td:
+            sk = Path(td) / "budget-skill"
+            sk.mkdir()
+            long_desc = "Reusable workflow helper. " * 16  # > 350 chars, < 1024 chars
+            (sk / "SKILL.md").write_text(
+                "---\n"
+                "name: budget-skill\n"
+                f"description: {json.dumps(long_desc.strip())}\n"
+                'when_to_use: "check budget, test paths"\n'
+                "paths:\n"
+                '  - "src/**/*.py"\n'
+                '  - "tests/**/*.py"\n'
+                "---\n\n"
+                "# Budget Skill\n\nClean instructions.\n",
+                encoding="utf-8",
+            )
+            res = run_ops("validate", str(sk))
+            self.assertEqual(res.returncode, 0, res.stdout)
+            data = json.loads(res.stdout)
+            self.assertTrue(data["ok"])
+            self.assertEqual(data["issues"], [])
+            self.assertEqual(len(data["warnings"]), 1)
+            self.assertEqual(data["warnings"][0]["code"], "description_budget")
+
+            # Verify 1-level YAML list parsing directly
+            sys.path.insert(0, str(SKILL_DIR / "scripts"))
+            from _ops_validate import parse_frontmatter
+            meta, _, fm_issues = parse_frontmatter((sk / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertEqual(fm_issues, [])
+            self.assertEqual(meta["paths"], ["src/**/*.py", "tests/**/*.py"])
+
+    def test_lite_example_pr_risk_brief_passes_doctor(self) -> None:
+        lite_dir = REPO_ROOT / "examples" / "pr-risk-brief" / "pr-risk-brief"
+        res = run_ops("doctor", str(lite_dir))
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["overall"], "pass")
+        self.assertEqual(data["validate"]["warnings"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

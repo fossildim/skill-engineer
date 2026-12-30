@@ -31,10 +31,12 @@ description: "A skill for managing files."
 
 If your Skill serves multilingual users (for example, an English open-source Skill also used in Chinese workflows), keep the core English description crisp and optionally append 2–3 short target-language trigger phrases at the end.
 
-## 3. Length & Front-Loading
+## 3. Length, Startup Budget & Negative Boundaries
 
-- Hard limit: **20–1024 characters**.
-- Put the strongest routing signal in the **first 200 characters**, since search indexes and compact previews truncate tails.
+- **Hard limit**: **20–1024 characters**.
+- **Recommended budget**: **120–320 characters**. Installed Skill descriptions remain loaded in startup context across every session, so `skill_ops.py validate` emits an advisory warning above **350 characters**.
+- **Front-load the core job** in the first 150–200 characters, since compact previews truncate tails.
+- **Add a short negative boundary** (`Not for ...` / `not for ...`) to suppress false triggers on adjacent requests that share keywords.
 
 ## 4. Counteracting Under-Triggering
 

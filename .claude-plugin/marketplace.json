@@ -7,7 +7,7 @@
     {
       "name": "skill-engineer",
       "source": "./skills/skill-engineer",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Self-contained, Python 3.9+ stdlib meta-Skill for creating, auditing, benchmarking, and shipping reusable AgentSkills.",
       "license": "Apache-2.0"
     }

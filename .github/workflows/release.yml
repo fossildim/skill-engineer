@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v2.1.0)"
+        description: "Release tag (e.g. v2.2.0)"
         required: true
         type: string
 
@@ -31,7 +31,7 @@ jobs:
       - name: Run skill-engineer doctor check
         run: |
           python -B skills/skill-engineer/scripts/skill_ops.py doctor skills/skill-engineer \
-            --risk-ack "Verified 7 file_delete lines in skill_ops.py staging/lock cleanup" --text
+            --risk-ack "Verified 8 file_delete lines in skill_ops.py staging/lock cleanup" --text
 
       - name: Package portable ZIP and SHA256SUMS
         env:
@@ -42,7 +42,7 @@ jobs:
           OUT="dist/skill-engineer-${TAG}.zip"
           python -B skills/skill-engineer/scripts/skill_ops.py package skills/skill-engineer \
             --output "$OUT" --write-confirmed \
-            --risk-ack "Verified 7 file_delete lines in skill_ops.py staging/lock cleanup"
+            --risk-ack "Verified 8 file_delete lines in skill_ops.py staging/lock cleanup"
           (cd dist && sha256sum "skill-engineer-${TAG}.zip" > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 

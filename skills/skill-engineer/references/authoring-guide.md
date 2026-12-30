@@ -27,19 +27,28 @@ Group headings around jobs the user brings, not abstract concepts. If a prose pa
 - Show both a template and a filled-in example whenever a Skill demands a structured output.
 - Verify commands before documenting them (e.g., `python3` vs `python`, `docker compose` vs `docker-compose`).
 
-## 5. Explain *Why* Instead of Shouting MUST
+## 5. Modern Skill Patterns
+
+High-performing reusable Skills share four lightweight patterns:
+
+- **Outcome Contract + Definition of Done**: open with 4 crisp lines (`Outcome`, `Done when`, `Evidence`, `Not for`) so the agent knows what proves completion before calling tools.
+- **Infer-First Question Budget**: infer sensible defaults from context and state a one-line plan up front. Ask at most one compact question (up to 2 parts) only when two or more critical choices are genuinely unresolvable.
+- **Failure-Driven Gotchas Table**: replace paragraphs of abstract advice with a compact `| Symptom | Rule |` table capturing concrete traps you have actually hit.
+- **Context Budget Tiering**: keep the default execution path summary-level and pull heavy checklists, schemas, or deep diagnostics from `references/` only when triggered.
+
+## 6. Explain *Why* Instead of Shouting MUST
 
 Modern reasoning models generalize better when they understand the failure mode a rule prevents. Replace stacks of all-caps `ALWAYS` / `NEVER` with concise cause-and-effect explanations. Generalize feedback into reusable rules instead of patching for one prompt.
 
-## 6. Size Baseline
+## 7. Tiered Size Baseline
 
-| Metric | Healthy Range | Too Light | Too Heavy |
+| Tier | `SKILL.md` Body Lines | Top-Level Sections | Notes |
 |---|---|---|---|
-| `SKILL.md` body lines | 150–450 | Missing gates or examples | Over 500 — split into `references/` |
-| Top-level sections | 5–10 | Missing structure | Over 15 — consolidate |
-| Actionable snippets | 10–35 | Pure prose | Over 60 — move into references |
+| **Lite** | 40–120 | 4–7 | Pure instructions/refs; concise beats padded |
+| **Standard** | 100–250 | 5–9 | Helper script(s) + focused checklist/reference |
+| **Full** | 150–450 | 6–10 | Multi-gate / dependency-backed; hard cap 500 |
 
-## 7. Common Anti-Patterns
+## 8. Common Anti-Patterns
 
 - **Too abstract**: essays about good engineering with no executable step.
 - **Too narrow**: built for a single one-off task rather than a reusable unit.

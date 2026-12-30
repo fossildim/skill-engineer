@@ -1,7 +1,7 @@
 ---
 name: skill-engineer
-description: "End-to-end engineering for reusable AI agent Skills: create a Skill from scratch, turn a real workflow into a Skill, review and score existing Skills, run security preflight scans, evaluate real-world effectiveness with A/B benchmarks and offline viewers, optimize trigger descriptions, and package or install across Claude Code, Cursor, Codex, Antigravity, WorkBuddy, or any AgentSkills-compatible directory. Use whenever a user wants to build, extract, audit, fix, benchmark, or distribute a reusable Skill, even if they don't mention engineering workflows. Also triggers on Chinese requests like 「做个技能」「检查或优化已有 Skill」「给 Skill 跑评测」."
-version: 2.1.0
+description: "Build, audit, benchmark, and ship reusable AgentSkills across Antigravity, Codex, ChatGPT, Cursor, WorkBuddy, and Claude Code. Use to create, extract, review, security-check, eval, or package Skills; not for one-off prompts or app bugs. 中文触发：「做个技能」「检查或优化已有 Skill」「给 Skill 跑评测」."
+version: 2.2.0
 ---
 
 # Skill Engineer
@@ -14,7 +14,7 @@ Pick the lightest tier that safely fits the task so simple Skills stay fast and 
 
 | Tier | Best For | Required Steps | Optional |
 |---|---|---|---|
-| **Lite** | Pure instruction, prompt, or reference Skills (no scripts, no external auth/deps) | Confirm scope → Author `SKILL.md` (+ optional `references/`) → `validate` → Trigger spot-check | 20-query eval, behavior eval |
+| **Lite** | Pure instruction, prompt, or reference Skills (no scripts, no external auth/deps) | Infer scope → `init --tier lite` or author `SKILL.md` directly → `validate` → Trigger spot-check | 20-query eval, behavior eval |
 | **Standard** | Skills with deterministic helper scripts (no external API/MCP/auth) | Scope + write confirmation → Author + `render` → `validate` + `preflight` + isolated script tests → `package` | Behavior eval, 11-dim scorecard |
 | **Full** | Dependency-backed Skills (MCP/CLI/API/OAuth), contested benchmarks, or public release | 3-gate states (Requirements → Write → Install) → Dependency kit & degraded routing → 5-phase review + 11-dim score → Behavior eval → `package` / `install` | Blind A/B comparator & analyzer |
 
@@ -41,10 +41,10 @@ Any change to scope, target path, or impact resets write and install confirmatio
 ## Create a New Skill
 
 1. **Discover**: confirm the workflow is genuinely reusable and collect real gotchas. Load `common-pitfalls` when picking or narrowing a topic.
-2. **Confirm requirements**: restate the four elements (what, triggers, output, never-do), draft the `description` early (English main body or target language with realistic trigger phrases), and present a Requirements Card. *(Lite tier may keep this brief.)*
+2. **Confirm requirements (Infer-First Question Budget)**: infer reasonable defaults first and state a one-line contract (tier, outputs, non-goals, key assumptions). Draft the concise `description` early (recommended 120–320 chars with a `Not for ...` boundary). Ask at most one compact question only when two or more core dimensions are genuinely unresolvable.
 3. **Design dependencies & fallbacks** *(Full tier / dependency-backed only)*: map every MCP, CLI, API, account, local tool, runtime, network, and permission requirement to affected capabilities, environment checks, and functional fallbacks.
 4. **Confirm write plan**: list exact directory, files, impact, and rollback steps.
-5. **Author & render**: pick the matching skeleton (workflow, reference, or hybrid), write complete body content (zero placeholders), and run `skill_ops.py render`. Add `skill-dependencies.json`, `scripts/check_environment.py`, and `references/setup-guide.md` when dependency-backed.
+5. **Scaffold / author & render**: pick the matching skeleton (workflow, reference, or hybrid). For **Lite** tier, scaffold with `skill_ops.py init <name> --tier lite --out <dir>` or author `SKILL.md` directly with zero placeholders (no temp body + `render` detour needed). For **Standard/Full**, use `skill_ops.py init` or `skill_ops.py render`, and add `skill-dependencies.json`, `scripts/check_environment.py`, and `references/setup-guide.md` when dependency-backed.
 6. **Verify**: run `validate` (all tiers), `preflight` + isolated script tests (Standard/Full), and 5-phase review + 11-dim scoring (Full). Optionally run Behavioral Evaluation to prove real-world lift.
 7. **Deliver**: run `package` for a clean ZIP (Standard/Full) and report verified checks, unverified gaps, dependencies, and fallbacks.
 8. **Install** *(optional)*: run `install` (dry-run) first; only add `--apply --install-confirmed` after explicit user approval.
@@ -84,8 +84,9 @@ Never repeat setup guides for checks that already pass, and never ask users to p
 ## Bundled Deterministic CLI
 
 ```bash
+python3 -B scripts/skill_ops.py init <name> --tier lite|standard|full --out <dir> [--description "<text>"] [--platform <name>] [--version 1.0.0]
 python3 -B scripts/skill_ops.py doctor <skill-dir> [--platform <name>] [--risk-ack "<reason>"] [--text]
-python3 -B scripts/skill_ops.py render <name> --description "<text>" --body-file <path> [--resources-dir <dir>] --output-dir <dir> [--platform generic|claude|cursor|codex|antigravity|workbuddy] [--version 1.0.0] --requirements-confirmed --write-confirmed
+python3 -B scripts/skill_ops.py render <name> --description "<text>" --body-file <path> [--resources-dir <dir>] --output-dir <dir> [--platform generic|antigravity|codex|cursor|workbuddy|claude] [--version 1.0.0] --requirements-confirmed --write-confirmed
 python3 -B scripts/skill_ops.py validate <skill-dir> [--platform <name>]
 python3 -B scripts/skill_ops.py preflight <skill-dir>
 python3 -B scripts/skill_ops.py checksums <skill-dir> [--write-confirmed]
@@ -100,8 +101,9 @@ python3 -B scripts/aggregate_benchmark.py <iteration-dir> [--skill-name <name>] 
 python3 -B scripts/render_eval_viewer.py <iteration-dir> --output <html-path> --skill-name <name> [--benchmark <json>] [--previous-workspace <dir>]
 ```
 
+- `init` creates a clean, zero-placeholder starter package (`lite`, `standard`, or `full`) that passes `doctor` immediately.
 - `doctor` runs `validate`, `checksums`, and `preflight` together in one pass (`--text` for a concise summary).
-- `validate` defaults to the open AgentSkills standard (`generic`). Only `--platform workbuddy` enforces `agent_created: true` and mandatory `version`.
+- `validate` defaults to the open AgentSkills standard (`generic`), emits non-blocking advisory warnings when `description` exceeds 350 chars, and only enforces `agent_created: true` and mandatory `version` on `--platform workbuddy`.
 - `preflight` scans `.py/.pyw`, shell, JS/TS, and HTML/SVG inline/external scripts, reporting `coverage` (`full`/`partial`/`none`) and never granting execution authorization by itself. This package itself contains `file_delete` calls (`shutil.rmtree` / `unlink`) for staging/lock cleanup, so packaging or installing it requires manual review and `--risk-ack`.
 - `checksums` verifies `assets/dependency-kit/` against hashes pinned inside `skill_ops.py`.
 - `render_eval_viewer.py` emits a 100% offline, self-contained HTML file (no local server, no CDN).

@@ -5,9 +5,10 @@ Copyright 2026 JohnXJohn
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This repository packages `skills/skill-engineer/` (v2.1.0), unit tests, CI,
+This repository packages `skills/skill-engineer/` (v2.2.0), unit tests, CI,
 release packaging, `.claude-plugin/` manifests, documentation, and the
-`examples/env-example-sync/` example.
+`examples/pr-risk-brief/` (Lite) and `examples/env-example-sync/` (Standard)
+examples.
 
 See `skills/skill-engineer/NOTICE.txt` for the full itemized list of
 modifications and third-party Apache-2.0 attribution to Anthropic

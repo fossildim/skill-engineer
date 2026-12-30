@@ -33,9 +33,10 @@ jobs:
         run: python -B -m unittest discover -s tests -v
 
       - name: Run doctor on skill-engineer package
-        run: python -B skills/skill-engineer/scripts/skill_ops.py doctor skills/skill-engineer --risk-ack "Verified 7 file_delete lines in skill_ops.py staging/lock cleanup" --text
+        run: python -B skills/skill-engineer/scripts/skill_ops.py doctor skills/skill-engineer --risk-ack "Verified 8 file_delete lines in skill_ops.py staging/lock cleanup" --text
 
-      - name: Run doctor on env-example-sync demo & eval design check
+      - name: Run doctor on demos & eval design check
         run: |
           python -B skills/skill-engineer/scripts/skill_ops.py doctor examples/env-example-sync/env-example-sync --text
+          python -B skills/skill-engineer/scripts/skill_ops.py doctor examples/pr-risk-brief/pr-risk-brief --text
           python -B skills/skill-engineer/scripts/check_eval_design.py examples/env-example-sync/eval-workspace/iteration-1

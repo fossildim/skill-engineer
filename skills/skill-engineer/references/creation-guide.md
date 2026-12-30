@@ -22,12 +22,14 @@ skill-name/
 Core AgentSkills fields:
 
 - `name`: 1–64 chars, lowercase letters, digits, and single hyphens (`kebab-case`).
-- `description`: 20–1024 chars covering what the Skill does, when to use it, key capabilities, and realistic user phrases.
+- `description`: hard limit 20–1024 chars (**recommended 120–320 chars**; `validate` warns above 350 chars to protect startup context budget). Include what it does, when to use it, key capabilities, and a short `Not for ...` boundary.
 - `version` *(optional for generic; required for WorkBuddy)*: strict SemVer `MAJOR.MINOR.PATCH`.
+- `when_to_use` *(optional extension)*: extra client-side trigger hints supported by clients such as Claude Code / WorkBuddy.
+- `paths` *(optional extension)*: 1-level YAML string list scoping a Skill or rule to matching file paths where supported.
 - `metadata` *(optional)*: flat one-level `key: value` map supported by `skill_ops.py`.
 - `agent_created` *(WorkBuddy only)*: boolean `true` for locally generated WorkBuddy Skills.
 
-Folded (`>`, `>-`) and literal (`|`, `|-`) multiline YAML block scalars are supported by `skill_ops.py`.
+Folded (`>`, `>-`), literal (`|`, `|-`) multiline YAML block scalars, 1-level mappings (`metadata:`), and 1-level string lists (`paths:`, `tags:`) are supported by `skill_ops.py`.
 
 ## Body Constraints & Progressive Disclosure
 
@@ -39,11 +41,10 @@ Folded (`>`, `>-`) and literal (`|`, `|-`) multiline YAML block scalars are supp
 
 ## Generation Workflow
 
-1. Write the complete frontmatter-free body file first.
-2. Confirm `name`, `description`, target `--platform`, and output directory.
-3. Run `skill_ops.py render` after requirements and write confirmations.
-4. Run `skill_ops.py validate` (and `preflight` if executable files exist).
-5. Fix any issue, rerun verification, then test, package, or install.
+1. For quick starts, run `skill_ops.py init <name> --tier lite|standard|full --out <dir>` to scaffold clean, zero-placeholder files.
+2. For **Lite** tier, you may also author `SKILL.md` directly (no temp body + `render` detour required). For **Standard/Full** custom bodies, write a frontmatter-free body file and run `skill_ops.py render` after requirements and write confirmations.
+3. Run `skill_ops.py doctor <skill-dir> --text` (combines `validate`, `checksums`, and `preflight`).
+4. Fix any issue (and review any `description_budget` warning), rerun verification, then test, package, or install.
 
 ## Dependency-Backed Skills
 
@@ -58,8 +59,8 @@ Check results distinguish `ready`, `partial`, `needs_setup`, and `unavailable`.
 ## Pre-Release Checklist
 
 - [ ] `name` is kebab-case and matches directory name.
-- [ ] `description` covers all four elements (20–1024 chars) with realistic user phrases.
-- [ ] `SKILL.md` body is under 500 lines with zero placeholders or history logs.
+- [ ] `description` stays concise (recommended 120–320 chars, hard limit 20–1024) with realistic user phrases and a `Not for ...` boundary.
+- [ ] `SKILL.md` body is under 500 lines (Lite 40–120, Standard 100–250, Full 150–450) with zero placeholders or history logs.
 - [ ] Loading `@`-prefixed reference links appear only in top-level `SKILL.md` and resolve inside the package.
 - [ ] Deterministic operations live in `scripts/` with explicit UTF-8 I/O and Python 3.9+ compatibility.
 - [ ] No hardcoded user/system absolute paths (`<home>`, `~`, `Path.home()`, `tempfile` only).

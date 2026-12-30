@@ -22,6 +22,12 @@ Modifications and original engineering by JohnXJohn (v2.0.0):
   HTML renderer with HTML/script-tag escaping), unified `skill_ops.py doctor`
   health check, `.claude-plugin/` manifests, and tag-driven GitHub Release
   packaging workflow (`.github/workflows/release.yml`).
+- v2.2.0 additions: modularized CLI (`scripts/_ops_validate.py`,
+  `scripts/_ops_preflight.py`, `scripts/skill_ops.py`), `skill_ops.py init`
+  scaffolding (`lite`/`standard`/`full`), non-blocking `description_budget`
+  warnings (`>350` chars), 1-level YAML string list parsing (`paths:`/`tags:`),
+  modern Skill authoring patterns, and the `examples/pr-risk-brief/` Lite
+  example.
 
 Third-Party Apache-2.0 Component
 --------------------------------

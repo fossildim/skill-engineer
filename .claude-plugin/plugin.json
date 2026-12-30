@@ -1,7 +1,7 @@
 {
   "name": "skill-engineer",
-  "version": "2.1.0",
-  "description": "End-to-end engineering for reusable AI agent Skills: authoring, validation, security preflight, dependency checks, offline A/B evaluation, and cross-platform packaging.",
+  "version": "2.2.0",
+  "description": "End-to-end engineering for reusable AgentSkills across Antigravity, Codex, ChatGPT, Cursor, WorkBuddy, and Claude Code: scaffold, validate, security-check, benchmark, and package.",
   "author": {
     "name": "JohnXJohn"
   },

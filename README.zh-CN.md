@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="docs/images/skill-engineer-one-pager-zh-CN.png" alt="Skill Engineer v2.1.0 一页纸介绍" width="760">
+  <img src="docs/images/skill-engineer-one-pager-zh-CN.png" alt="Skill Engineer v2.2.0 一页纸介绍" width="760">
 </p>
 
 ---
@@ -21,7 +21,7 @@
 
 最早（`v1.2.0`），我把 **Anthropic `skill-creator`** 的评测/查看器思路，和 **`skill-writer`** 的写法规范、**`skill-crafting`** 的多闸口审查与依赖降级做法合在了一起。日常跑起来挺顺手，但准备把它当成长期作品开源时，问题也很明显：绑定了单一客户端、做个简单纯文本 Skill 也要走一遍繁琐流程、没有单元测试、中英文混杂，脚本里还藏着几处边界 Bug。
 
-所以有了现在的 **`v2.1.0`**：我希望把它做成一套**零第三方依赖、跨平台通用、轻重任务都能顺手用**的 Skill 工程化工具——既是我自己的“造技能母机”，也希望能帮到同样在做 Skill 的朋友。
+所以有了现在的 **`v2.2.0`**：在零第三方依赖、跨平台通用的基础上，补上了 **`init` 一键脚手架**、**描述长度预算告警**、**`paths:` 列表解析**、**Outcome Contract / Gotchas 等现代写作范式**以及模块化 CLI 拆分——轻重任务都能顺手用，既是我自己的“造技能母机”，也希望能帮到同样在做 Skill 的朋友。
 
 ---
 
@@ -36,18 +36,18 @@
 ```mermaid
 flowchart LR
     Start["新建或优化一个 Skill"] --> Tier{"按复杂度选档位"}
-    Tier -->|"纯指令 / 参考资料"| Lite["Lite：确认边界 → 写 SKILL.md → validate → 触发抽查"]
+    Tier -->|"纯指令 / 参考资料"| Lite["Lite：init 或直写 SKILL.md → validate → 触发抽查"]
     Tier -->|"带确定性脚本"| Std["Standard：render → doctor + 隔离实测 → 打包"]
     Tier -->|"外部依赖 / 评测 / 开源"| Full["Full：三闸口 → 依赖套件 → 五阶段审查 → A/B 评测 → 安装"]
 ```
 
 ### 和原版 Anthropic `skill-creator` 比，多了什么？
 
-| 维度 | 原版 `skill-creator` | `skill-engineer` v2.1.0 |
+| 维度 | 原版 `skill-creator` | `skill-engineer` v2.2.0 |
 |---|---|---|
-| 制作与触发优化 | ✅ | ✅ + `Lite` / `Standard` / `Full` 三档快车道 |
+| 制作与触发优化 | ✅ | ✅ + `Lite` / `Standard` / `Full` 三档快车道 + `skill_ops.py init` 脚手架 |
 | 平台兼容 | 偏单一客户端 | ✅ 默认开放标准 `generic`（含 ChatGPT 便携 ZIP），内置 Antigravity / Codex / Cursor / WorkBuddy / Claude Code 预设 |
-| 静态校验 & 一键体检 | 基础 | ✅ 支持 YAML `>`/`\|` 多行标量与一级 `metadata:`，拦截断链、嵌套引用、硬编码路径、占位符；新增一键 `skill_ops.py doctor` |
+| 静态校验 & 一键体检 | 基础 | ✅ 支持 YAML `>`/`\|` 多行标量、一级 `metadata:` 与 `paths:` 列表，描述超 350 字符给预算提醒，拦截断链、嵌套引用、占位符；内置一键 `skill_ops.py doctor` |
 | 全包安全预检 | ❌ | ✅ 扫 `.py` AST（准确区分 `str.replace` 与 `Path.replace`/`os.replace`）、shell、JS/TS、HTML/SVG 内联及外链脚本，配 `checksums.txt` 信任锚 |
 | 依赖与降级套件 | ❌ | ✅ `check_environment.py` 四态检查（`ready`/`partial`/`needs_setup`/`unavailable`）+ 路径防探测隔离 |
 | 评测设计与聚合 | 基础 | ✅ `check_eval_design.py`（断言密度、`capability` 专属断言、区分性占比）；`aggregate_benchmark.py`（保留真实与显式 `0` Token、防差值符号反转、全量 UTF-8） |
@@ -56,8 +56,9 @@ flowchart LR
 
 ### 几个值得留意的细节
 
-- **自带真实自举示例**：[`examples/env-example-sync/`](examples/env-example-sync/README.md) 是用 `skill-engineer` v2.1.0 亲自做出来的小工具 Skill，只比对 `.env` 和 `.env.example` 的键名、绝不打印敏感值。其评测工作区已诚实标注为**确定性夹具回放（非真实 LLM 运行）**，你可以直接用浏览器打开里面的 `eval-workspace/iteration-1/review.html` 体验离线查看器。
-- **中英文兼顾**：核心文档、脚本与 HTML 查看器统一用英文，方便国际开源协作；`SKILL.md` 的 `description` 末尾保留了 3 个常用中文触发短语（`「做个技能」「检查或优化已有 Skill」「给 Skill 跑评测」`），中文对话里直接喊它也能稳定触发。
+- **极简 Lite 档示例**：[`examples/pr-risk-brief/`](examples/pr-risk-brief/README.md)（约 60 行纯指令），直观演示 Outcome Contract、先推断后提问（Question Budget）、Gotchas 避坑表以及带 `Not for ...` 负面边界的精简触发描述。
+- **自带真实 Standard 档自举示例**：[`examples/env-example-sync/`](examples/env-example-sync/README.md) 只比对 `.env` 和 `.env.example` 的键名、绝不打印敏感值。其评测工作区已诚实标注为**确定性夹具回放（非真实 LLM 运行）**，你可以直接用浏览器打开里面的 `eval-workspace/iteration-1/review.html` 体验离线查看器。
+- **中英文兼顾、模块化零依赖**：核心文档、脚本（已拆分为 `_ops_validate.py` / `_ops_preflight.py` / `skill_ops.py`）与 HTML 查看器统一用英文；`SKILL.md` 的精简 `description`（277 字符）末尾附带 3 个常用中文触发短语（`「做个技能」「检查或优化已有 Skill」「给 Skill 跑评测」`），中文对话里也能稳定触发。
 
 ---
 
@@ -67,7 +68,7 @@ flowchart LR
 
 **方式 A：零门槛安装（不用手动 clone）**
 - **`skills` CLI**：`npx skills add fossildim/skill-engineer`
-- **便携 ZIP 包（最适合 ChatGPT 与离线环境）**：在 GitHub Releases 下载 `skill-engineer-v2.1.0.zip` 和 `SHA256SUMS.txt`（由 `.github/workflows/release.yml` 自动打包）
+- **便携 ZIP 包（最适合 ChatGPT 与离线环境）**：在 GitHub Releases 下载 `skill-engineer-v2.2.0.zip` 和 `SHA256SUMS.txt`（由 `.github/workflows/release.yml` 自动打包）
 - **插件市场清单**：仓库根目录已附带 `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json`
 
 **方式 B：从源码预览并安装**（`install` 默认是 **dry-run 预览**，不会直接写盘；确认无误后再加 `--apply --install-confirmed --risk-ack "<复核说明>"`）：
@@ -81,7 +82,7 @@ python3 -B skills/skill-engineer/scripts/skill_ops.py install skills/skill-engin
 python3 -B skills/skill-engineer/scripts/skill_ops.py install skills/skill-engineer --platform claude
 ```
 
-> **为什么需要 `--risk-ack`？** 因为 `skill_ops.py` 自己要清理临时 staging 目录和锁文件，代码里有 7 处 `shutil.rmtree` / `unlink`。`preflight` 会老老实实把这 7 处 `file_delete` 标成 `high` 让你知情复核——这不是报错，是安全门禁在正常工作。
+> **为什么需要 `--risk-ack`？** 因为 `skill_ops.py` 自己要清理临时 staging 目录和锁文件，代码里有 8 处 `shutil.rmtree` / `unlink`。`preflight` 会老老实实把这 8 处 `file_delete` 标成 `high` 让你知情复核——这不是报错，是安全门禁在正常工作。
 
 ### 2. 装好后怎么在对话里用？
 
@@ -95,6 +96,9 @@ python3 -B skills/skill-engineer/scripts/skill_ops.py install skills/skill-engin
 ### 3. 常用 CLI 与本地测试
 
 ```bash
+# 一键生成干净骨架（lite | standard | full）
+python3 -B skills/skill-engineer/scripts/skill_ops.py init my-skill --tier lite --out ./tmp-skills
+
 # 一键综合体检（validate + checksums + preflight）
 python3 -B skills/skill-engineer/scripts/skill_ops.py doctor skills/skill-engineer --text --risk-ack "<人工复核说明>"
 
@@ -111,11 +115,11 @@ python3 -B skills/skill-engineer/scripts/check_eval_design.py <iteration-dir> [-
 python3 -B skills/skill-engineer/scripts/aggregate_benchmark.py <iteration-dir> [--primary <cfg>] [--baseline <cfg>]
 python3 -B skills/skill-engineer/scripts/render_eval_viewer.py <iteration-dir> --output <review.html> --benchmark <benchmark.json>
 
-# 运行全部 21 项标准库单元测试
+# 运行全部 24 项标准库单元测试
 python3 -B -m unittest discover -s tests -v
 ```
 
-CI 矩阵覆盖 Python `3.9`、`3.11`、`3.12` 以及 Ubuntu / macOS / Windows。
+CI 矩阵覆盖 Python `3.9`、`3.11`、`3.12` 以及 Ubuntu（3.9 运行于 `ubuntu-24.04`）/ macOS / Windows。
 
 ---
 
@@ -131,13 +135,13 @@ CI 矩阵覆盖 Python `3.9`、`3.11`、`3.12` 以及 Ubuntu / macOS / Windows�
 
 ### 后续想做的事（也守住三条底线）
 
-接下来优先考虑：**真实多模型评测样例 + 查看器截图**、补齐 `Lite` 与 `Full` 档位示例，以及按需支持 YAML frontmatter 列表字段。同时坚持三条不变的底线：**Python 3.9+ 纯标准库、HTML 查看器 100% 离线静态、`SKILL.md` 保持精炼。**
+接下来优先考虑：**真实多模型评测样例 + 查看器截图**、补齐 `Full` 档位依赖型示例，以及“什么该做成 Skill vs Rule vs Hook”的归层判别矩阵。同时坚持三条不变的底线：**Python 3.9+ 纯标准库、HTML 查看器 100% 离线静态、`SKILL.md` 保持精炼。**
 
 ---
 
 ## 致谢与灵感参考
 
-以下项目在思路上给了很多启发（已在 `v2.1.0` 中独立重写，**与正式法律许可分开标注**）：
+以下项目在思路上给了很多启发（已在 `v2.0–v2.2` 中独立重写，**与正式法律许可分开标注**）：
 
 - **`skill-writer`** —— 启发了 `SKILL.md` 写作规范、触发描述句式与按任务组织结构的方式。
 - **`skill-crafting`** —— 启发了三闸口操作状态、五阶段审查/安全预检、依赖就绪路由与功能级降级设计。
