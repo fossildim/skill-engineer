@@ -4,6 +4,10 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+<p align="center">
+  <img src="docs/images/skill-engineer-one-pager-zh-CN.png" alt="Skill Engineer v2.1.0 一页纸介绍" width="760">
+</p>
+
 ---
 
 ## 一、设计目的：我为什么做这个 Skill？

@@ -4,6 +4,10 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+<p align="center">
+  <img src="docs/images/skill-engineer-one-pager-en.png" alt="Skill Engineer v2.1.0 One-Pager Overview" width="760">
+</p>
+
 ---
 
 ## 1. Why I Built This
